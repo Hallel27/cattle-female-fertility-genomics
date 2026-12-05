@@ -99,12 +99,15 @@ run_tissue_analysis <- function(tissue_name) {
   design <- model.matrix(~ Fertility_Group, data = tissue_metadata)
   if (ncol(design) != 2L) stop("Unexpected model matrix for ", tissue_name)
 
-  # Filter and normalise within tissue; retain all-gene filter flags for QC.
+  # Retain all-gene descriptive CPM separately for QC.
   keep <- filterByExpr(dge, design = design)
   if (!any(keep)) stop("No genes retained by filterByExpr for ", tissue_name)
-  dge <- calcNormFactors(dge, method = "TMM")
-  descriptive_cpm <- cpm(dge, log = FALSE, normalized.lib.sizes = TRUE)
+  dge_descriptive <- calcNormFactors(dge, method = "TMM")
+  descriptive_cpm <- cpm(dge_descriptive, log = FALSE, normalized.lib.sizes = TRUE)
+
+  # Statistical workflow: filter, reset library sizes, then apply TMM.
   dge_filtered <- dge[keep, , keep.lib.sizes = FALSE]
+  dge_filtered <- calcNormFactors(dge_filtered, method = "TMM")
   dge_filtered <- estimateDisp(dge_filtered, design, robust = TRUE)
   fit <- glmQLFit(dge_filtered, design, robust = TRUE)
   test <- glmQLFTest(fit, coef = 2L) # High fertility relative to Low fertility
