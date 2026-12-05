@@ -1,0 +1,7 @@
+# CRAN
+igraph
+
+# Bioconductor
+edgeR
+limma
+statmod
