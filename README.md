@@ -109,3 +109,32 @@ A permanent archival DOI will be added following the Zenodo release. Please cite
 ## Licence
 
 See the `LICENSE` file for the applicable terms of use.
+
+## Analysis workflow and script organisation
+
+The repository contains modular scripts for the following stages. This is a workflow overview, not a guarantee that every script can be executed independently or in the order listed.
+
+1. **Candidate-gene definition and reference preparation:** gene identity reconciliation, genome coordinates, gene structure and protein annotation.
+2. **Published fertility association evidence:** GWAS dataset standardisation, coordinate harmonisation, candidate-region mapping and quality control.
+3. **Functional variant analysis:** variant retrieval, VEP annotation, transcript-aware SIFT assessment and functional variant characterisation.
+4. **Gene expression analysis:** GSE74076 data preparation, quality assessment, tissue-specific edgeR analysis and expression characterisation.
+5. **Functional and pathway annotation:** Gene Ontology, KEGG and Reactome retrieval, recovery and quality control.
+6. **Protein interaction analysis:** STRING network preparation, topology, community and functional interpretation.
+7. **Evidence integration and assessment:** candidate-by-trait evidence representation, domain-specific audits and integrated evidence profiles.
+8. **Visualisation:** functional convergence and supporting research figures.
+
+Scripts may require intermediate files from earlier stages. Consult each script's input definitions and the relevant public data sources before execution. The repository does not currently provide a single end-to-end execution command or a complete set of intermediate input files.
+
+## Archived scripts
+
+The directory `scripts/archive/superseded/` retains earlier versions of scripts that were replaced during workflow development. These files are preserved for transparency and are not the recommended versions for reproducing the final analyses. Where an allele-corrected, tissue-specific or otherwise updated counterpart exists in `scripts/`, use the active version.
+
+## Manuscript status
+
+The repository accompanies the manuscript entitled *Biological Plausibility versus Direct Trait Association: An Integrative Assessment of Seven Preselected Candidate Genes for Female Fertility Traits in Dairy Cattle*, .
+
+The analyses assess evidence across five domains and preserve trait-specific evidence. They do not produce a composite prioritisation score or an overall candidate-gene ranking.
+
+## External resource dates
+
+Ensembl and Ensembl Variation annotations were based on Release 116. Some Ensembl REST services may return updated records as their underlying resources change. Users reproducing the work should retain the stated release information and record their own retrieval dates.
