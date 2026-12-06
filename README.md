@@ -104,7 +104,7 @@ No new animals were sampled or genotyped for this study. The analyses used previ
 
 ## Citation
 
-A permanent archival DOI will be added following the Zenodo release. Please cite the archived repository version using its DOI once available.
+Please cite the archived repository using its DOI: https://doi.org/10.5281/zenodo.24885538.
 
 ## Licence
 
