@@ -4,7 +4,8 @@ from pathlib import Path
 import pandas as pd
 
 
-BASE = Path.home() / "Msc_Bioinformatics/notebooks/thesis/Phase4_Bioinformatics"
+from project_paths import get_phase4_dir
+BASE = get_phase4_dir()
 
 INTEGRATED_FILE = (
     BASE

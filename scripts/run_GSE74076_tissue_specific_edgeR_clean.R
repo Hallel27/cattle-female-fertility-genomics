@@ -2,7 +2,14 @@ options(stringsAsFactors = FALSE)
 
 suppressPackageStartupMessages(library(edgeR))
 
-base_dir <- normalizePath("~/Msc_Bioinformatics/notebooks/thesis/Phase4_Bioinformatics")
+base_dir <- path.expand(Sys.getenv("CATTLE_FERTILITY_PROJECT_DIR"))
+if (!nzchar(Sys.getenv("CATTLE_FERTILITY_PROJECT_DIR"))) {
+  stop("CATTLE_FERTILITY_PROJECT_DIR is not set.")
+}
+if (!dir.exists(base_dir)) {
+  stop("CATTLE_FERTILITY_PROJECT_DIR does not identify an existing directory: ", base_dir)
+}
+base_dir <- normalizePath(base_dir, mustWork = TRUE)
 input_dir <- file.path(base_dir, "12_candidate_gene_characterization")
 count_file <- file.path(input_dir, "GSE74076_full_count_matrix.csv")
 metadata_file <- file.path(input_dir, "GSE74076_full_count_metadata.csv")

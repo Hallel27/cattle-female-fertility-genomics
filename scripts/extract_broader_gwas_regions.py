@@ -4,13 +4,8 @@ from pathlib import Path
 import pandas as pd
 
 
-BASE = (
-    Path.home()
-    / "Msc_Bioinformatics"
-    / "notebooks"
-    / "thesis"
-    / "Phase4_Bioinformatics"
-)
+from project_paths import get_phase4_dir
+BASE = get_phase4_dir()
 
 AFC_DIR = BASE / "08_public_datasets" / "AFC_GWAS"
 CI_DIR = BASE / "08_public_datasets" / "CI_GWAS"

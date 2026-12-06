@@ -8,7 +8,8 @@ from urllib.request import Request, urlopen
 from urllib.parse import quote
 
 
-BASE = Path.home() / "Msc_Bioinformatics/notebooks/thesis/Phase4_Bioinformatics"
+from project_paths import get_phase4_dir
+BASE = get_phase4_dir()
 
 INPUT = BASE / "02_gene_annotations/candidate_gene_annotations.csv"
 

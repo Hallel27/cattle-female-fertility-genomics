@@ -5,9 +5,8 @@ import os
 from collections import Counter
 
 
-BASE = os.path.expanduser(
-    "~/Msc_Bioinformatics/notebooks/thesis/Phase4_Bioinformatics"
-)
+from project_paths import get_phase4_dir
+BASE = get_phase4_dir()
 
 VEP_FILE = os.path.join(
     BASE,

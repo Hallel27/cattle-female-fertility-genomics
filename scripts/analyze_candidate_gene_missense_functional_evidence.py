@@ -4,7 +4,8 @@ import pandas as pd
 from pathlib import Path
 
 
-BASE = Path.home() / "Msc_Bioinformatics/notebooks/thesis/Phase4_Bioinformatics"
+from project_paths import get_phase4_dir
+BASE = get_phase4_dir()
 
 MISSENSE_INPUT = (
     BASE

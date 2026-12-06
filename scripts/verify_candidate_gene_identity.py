@@ -6,8 +6,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-PROJECT_DIR = Path("/home/hallel27/Msc_Bioinformatics/notebooks/thesis")
-PHASE4_DIR = PROJECT_DIR / "Phase4_Bioinformatics"
+from project_paths import get_thesis_dir
+PROJECT_DIR = get_thesis_dir()
 
 INPUT_FILE = PHASE4_DIR / "01_gene_identity" / "apriori_candidate_genes.csv"
 OUTPUT_FILE = PHASE4_DIR / "01_gene_identity" / "verified_candidate_gene_identity.csv"

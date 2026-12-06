@@ -25,7 +25,8 @@ import pandas as pd
 # Paths
 # ------------------------------------------------------------
 
-PROJECT_ROOT = Path.home() / "Msc_Bioinformatics" / "notebooks" / "thesis"
+from project_paths import get_thesis_dir
+PROJECT_ROOT = get_thesis_dir()
 
 NOTEBOOK = PROJECT_ROOT / "systematic_Review_Data_Audit_new.ipynb"
 

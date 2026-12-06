@@ -1,7 +1,14 @@
+# R version reported for the study: 3.6.3
+
 # CRAN
+# igraph version reported for the study: 1.2.11
 igraph
 
 # Bioconductor
+# edgeR version reported for the study: 3.28.1
+# limma version reported for the study: 3.42.2
 edgeR
 limma
+
+# Additional dependency
 statmod

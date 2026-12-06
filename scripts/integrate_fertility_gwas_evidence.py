@@ -8,7 +8,8 @@ import pandas as pd
 # 5.2.5.5 INTEGRATED FERTILITY GWAS EVIDENCE
 # ============================================================
 
-BASE = Path.home() / "Msc_Bioinformatics/notebooks/thesis/Phase4_Bioinformatics"
+from project_paths import get_phase4_dir
+BASE = get_phase4_dir()
 
 REGION_FILE = (
     BASE

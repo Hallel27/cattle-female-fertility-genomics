@@ -22,10 +22,14 @@ suppressPackageStartupMessages({
 # Paths
 # ------------------------------------------------------------------
 
-project_dir <- path.expand(
-  "~/Msc_Bioinformatics/notebooks/thesis/Phase4_Bioinformatics"
-)
-
+project_dir <- path.expand(Sys.getenv("CATTLE_FERTILITY_PROJECT_DIR"))
+if (!nzchar(Sys.getenv("CATTLE_FERTILITY_PROJECT_DIR"))) {
+  stop("CATTLE_FERTILITY_PROJECT_DIR is not set.")
+}
+if (!dir.exists(project_dir)) {
+  stop("CATTLE_FERTILITY_PROJECT_DIR does not identify an existing directory: ", project_dir)
+}
+project_dir <- normalizePath(project_dir, mustWork = TRUE)
 topology_node_file <- file.path(
   project_dir,
   "13_network_analysis/topology/network_topology_node_metrics_score400.csv"

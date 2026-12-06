@@ -8,7 +8,8 @@ from pathlib import Path
 # PHASE 8 — DIRECT FERTILITY EVIDENCE SOURCE
 # ============================================================
 
-ROOT = Path.home() / "Msc_Bioinformatics/notebooks/thesis/Phase4_Bioinformatics"
+from project_paths import get_phase4_dir
+ROOT = get_phase4_dir()
 
 INPUT_CORRECTED = (
     ROOT

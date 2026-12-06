@@ -5,7 +5,8 @@ from pathlib import Path
 from collections import defaultdict
 
 
-BASE = Path.home() / "Msc_Bioinformatics/notebooks/thesis/Phase4_Bioinformatics"
+from project_paths import get_phase4_dir
+BASE = get_phase4_dir()
 
 INPUT = (
     BASE / "12_candidate_gene_characterization"

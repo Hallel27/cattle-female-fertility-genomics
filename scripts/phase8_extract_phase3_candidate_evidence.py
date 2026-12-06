@@ -9,7 +9,8 @@ import pandas as pd
 # PHASE 8 — RECOVER AUTHORITATIVE PHASE 3 CANDIDATE EVIDENCE
 # ============================================================
 
-THESIS_ROOT = Path.home() / "Msc_Bioinformatics/notebooks/thesis"
+from project_paths import get_thesis_dir
+THESIS_ROOT = get_thesis_dir()
 
 NOTEBOOK = THESIS_ROOT / "systematic_Review_Data_Audit_new.ipynb"
 

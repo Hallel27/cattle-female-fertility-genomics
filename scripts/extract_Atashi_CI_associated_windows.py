@@ -17,7 +17,8 @@ import pandas as pd
 # Raw/extracted source files are not modified.
 # ============================================================
 
-PROJECT_DIR = Path.home() / "Msc_Bioinformatics/notebooks/thesis/Phase4_Bioinformatics"
+from project_paths import get_phase4_dir
+PROJECT_DIR = get_phase4_dir()
 
 INPUT_DIR = (
     PROJECT_DIR
